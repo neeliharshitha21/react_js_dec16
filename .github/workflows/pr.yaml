@@ -5,10 +5,17 @@ on:
  pull_request:
      branches:
           - main
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./hello-react
     steps:
       - name: checkout the code
         uses: actions/checkout@v7
@@ -17,6 +24,7 @@ jobs:
         with:
             node-version: 25
             cache: npm
+            cache-dependency-path: hello-react/package-lock.json
       - name: install dependencies
         run: npm install
       - name: Run build 
@@ -26,5 +34,5 @@ jobs:
       - name: publish test results
         uses: EnricoMi/publish-unit-test-result-action@v2
         with:
-            files: "**/test-results.xml"
+            files: "**/hello-react/test-results.xml"
             comment_mode: always
