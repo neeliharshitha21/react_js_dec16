@@ -1,0 +1,25 @@
+---
+name: workflow-1
+
+on:
+ pull_request:
+     branches:
+          - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout the code
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+            node-version: 25
+            cache: npm
+      - name: install dependencies
+        run: npm install
+      - name: Run build 
+        run: npm run build
+      - name: Run unit test
+        run: npm run test:report

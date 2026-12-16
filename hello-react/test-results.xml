@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="0.0262638">
-    <testsuite name="tests/App.test.jsx" timestamp="2026-12-14T05:49:52.100Z" hostname="HARSHITHANEELI" tests="2" failures="0" errors="0" skipped="0" time="0.0262638">
-        <testcase classname="tests/App.test.jsx" name="React Application Tests &gt; should display Hello World" time="0.0216721">
-        </testcase>
-        <testcase classname="tests/App.test.jsx" name="React Application Tests &gt; should display Welcome to React JS" time="0.0023553">
-        </testcase>
-    </testsuite>
-</testsuites>
